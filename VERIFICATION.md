@@ -1,3 +1,5 @@
+> 现行口径（2026-12-15 加注）：2026-11-28 重新定价后衣柜 120 为 ¥1,195.20；下文 ¥3,280 为重新定价前跑次的历史记录，新价验证见 REBUILD-20261128.md（23/23）。
+
 # Verification — Cabinet Studio (`app/`)
 
 Date: 2026-11-25. Environment: Node v24.22.1, headless Chromium 1255

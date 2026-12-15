@@ -71,7 +71,7 @@ class SiteActions {
           finish: {
             type: "string",
             enum: ["walnut", "white-oak", "matte-white", "dark-walnut"],
-            description: "Finish: walnut (default), white-oak, matte-white, or dark-walnut (+¥120).",
+            description: "Finish: walnut (default), white-oak, matte-white, or dark-walnut (all finishes +¥0).",
           },
           extras: {
             type: "array",
@@ -114,7 +114,7 @@ class SiteActions {
           finish: {
             type: "string",
             enum: ["walnut", "white-oak", "matte-white", "dark-walnut"],
-            description: "Finish: walnut (default), white-oak, matte-white, or dark-walnut (+¥120).",
+            description: "Finish: walnut (default), white-oak, matte-white, or dark-walnut (all finishes +¥0).",
           },
           extras: {
             type: "array",
