@@ -36,7 +36,7 @@ class SiteActions {
   static queryCatalogAction() {
     return {
       name: "query_catalog",
-      description: "Read the actual cabinet catalog (8 demo items with dimensions, materials and CNY prices), the current configuration draft, the quote, its version and the latest issued quote on this page. Call it before answering about cabinets, prices or the quote, and again in each turn that needs it: the visitor can also use the page.",
+      description: "Read the actual cabinet catalog (21 demo items in 7 categories with dimensions and CNY prices), boards, structure parts, the editable price book, the current configuration draft, the quote, its version, issued-quote history and the latest issued quote on this page. All default unit prices are demo rates the visitor can edit; never present them as real market prices. Call it before answering about cabinets, prices or the quote, and again in each turn that needs it: the visitor can also use the page.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -55,7 +55,7 @@ class SiteActions {
   static configureCabinetAction() {
     return {
       name: "configure_cabinet",
-      description: "Call it only when the visitor asks, with an id from website_query_catalog. Set the visible configuration draft for one cabinet: pick a finish and extras, and get the computed unit price back. Returns the updated state, or ok false with a reason. Does not touch the quote.",
+      description: "Call it only when the visitor asks, with an id from website_query_catalog. Set the visible configuration draft for one cabinet: custom width/height/depth in cm, board, finish, structure counts (drawers/shelves/rail/shoe shelves) and extras; get the itemised price breakdown and unit price back. Returns the updated state, or ok false with a reason. Does not touch the quote.",
       // "write" runs immediately. Use it only for changes the visitor can undo on the page.
       effect: "write",
       inputSchema: {
@@ -73,6 +73,25 @@ class SiteActions {
             enum: ["walnut", "white-oak", "matte-white", "dark-walnut"],
             description: "Finish: walnut (default), white-oak, matte-white, or dark-walnut (all finishes +¥0).",
           },
+          board: {
+            type: "string",
+            enum: ["e0", "e1", "particle", "oak-veneer", "pine"],
+            description: "Board grade: e0 (default), e1, particle, oak-veneer, pine. Rates are demo defaults, editable on the page.",
+          },
+          widthCm: { type: "integer", minimum: 30, maximum: 400, description: "Custom width in cm; omit for catalog size." },
+          heightCm: { type: "integer", minimum: 30, maximum: 300, description: "Custom height in cm." },
+          depthCm: { type: "integer", minimum: 20, maximum: 80, description: "Custom depth in cm (depth does not affect price)." },
+          structure: {
+            type: "object",
+            additionalProperties: false,
+            properties: {
+              drawer: { type: "integer", minimum: 0, maximum: 20, description: "Added drawers." },
+              shelf: { type: "integer", minimum: 0, maximum: 20, description: "Added shelves." },
+              rail: { type: "integer", minimum: 0, maximum: 20, description: "Hanging rails (wardrobe/entry only)." },
+              shoeShelf: { type: "integer", minimum: 0, maximum: 20, description: "Shoe shelves (entry cabinet only)." },
+            },
+            description: "Internal structure counts, priced per piece and itemised.",
+          },
           extras: {
             type: "array",
             items: { type: "string", enum: ["led", "socket", "hinge"] },
@@ -80,7 +99,7 @@ class SiteActions {
           },
         },
       },
-      execute: ({ itemId, finish, extras }) => App.page.configureCabinet(itemId, { finish, extras }),
+      execute: ({ itemId, ...options }) => App.page.configureCabinet(itemId, options),
     };
   }
 
@@ -116,6 +135,25 @@ class SiteActions {
             enum: ["walnut", "white-oak", "matte-white", "dark-walnut"],
             description: "Finish: walnut (default), white-oak, matte-white, or dark-walnut (all finishes +¥0).",
           },
+          board: {
+            type: "string",
+            enum: ["e0", "e1", "particle", "oak-veneer", "pine"],
+            description: "Board grade: e0 (default), e1, particle, oak-veneer, pine. Rates are demo defaults, editable on the page.",
+          },
+          widthCm: { type: "integer", minimum: 30, maximum: 400, description: "Custom width in cm; omit for catalog size." },
+          heightCm: { type: "integer", minimum: 30, maximum: 300, description: "Custom height in cm." },
+          depthCm: { type: "integer", minimum: 20, maximum: 80, description: "Custom depth in cm (depth does not affect price)." },
+          structure: {
+            type: "object",
+            additionalProperties: false,
+            properties: {
+              drawer: { type: "integer", minimum: 0, maximum: 20, description: "Added drawers." },
+              shelf: { type: "integer", minimum: 0, maximum: 20, description: "Added shelves." },
+              rail: { type: "integer", minimum: 0, maximum: 20, description: "Hanging rails (wardrobe/entry only)." },
+              shoeShelf: { type: "integer", minimum: 0, maximum: 20, description: "Shoe shelves (entry cabinet only)." },
+            },
+            description: "Internal structure counts, priced per piece and itemised.",
+          },
           extras: {
             type: "array",
             items: { type: "string", enum: ["led", "socket", "hinge"] },
@@ -123,8 +161,7 @@ class SiteActions {
           },
         },
       },
-      execute: ({ itemId, quantity, finish, extras }) =>
-        App.page.addToQuote(itemId, quantity, { finish, extras }),
+      execute: ({ itemId, quantity, ...options }) => App.page.addToQuote(itemId, quantity, options),
     };
   }
 
@@ -150,6 +187,9 @@ class SiteActions {
             maxLength: 80,
             description: "The name the visitor gave.",
           },
+          customerPhone: { type: "string", maxLength: 200, description: "Customer phone, if given." },
+          customerAddress: { type: "string", maxLength: 200, description: "Customer address, if given." },
+          note: { type: "string", maxLength: 200, description: "Quote note, if given." },
           expectedQuoteVersion: {
             type: "integer",
             minimum: 0,
@@ -157,8 +197,7 @@ class SiteActions {
           },
         },
       },
-      execute: ({ customerName, expectedQuoteVersion }) =>
-        App.page.issueQuote({ customerName, expectedQuoteVersion }),
+      execute: (args) => App.page.issueQuote(args),
     };
   }
 }

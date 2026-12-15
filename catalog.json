@@ -1,7 +1,7 @@
 {
   "currency": "CNY",
   "demo": true,
-  "demo_note": "Demo data — prices are computed from projected area (width × height, depth not counted) at the E0 demo rate in the pricing block; not a real quote.",
+  "demo_note": "演示口径：默认单价为演示数据，页面价目表可改并存本机；报价按投影面积（宽×高，深度不计）×板材单价计算，电视柜按米计价。",
   "pricing": {
     "method": "projected-area",
     "ratePerSqmCents": 49800,
@@ -52,6 +52,17 @@
     {
       "category": "衣柜",
       "depthCm": 55,
+      "features": "挂杆＋可调层板",
+      "heightCm": 200,
+      "id": "wardrobe-80",
+      "material": "胡桃木贴面",
+      "name": "分段式衣柜 80",
+      "price": 79680,
+      "widthCm": 80
+    },
+    {
+      "category": "衣柜",
+      "depthCm": 55,
       "features": "挂杆＋可调层板＋2 抽屉",
       "heightCm": 200,
       "id": "wardrobe-120",
@@ -70,6 +81,28 @@
       "name": "分段式衣柜 160",
       "price": 159360,
       "widthCm": 160
+    },
+    {
+      "category": "衣柜",
+      "depthCm": 60,
+      "features": "双挂区＋层板＋抽屉区",
+      "heightCm": 240,
+      "id": "wardrobe-200",
+      "material": "胡桃木贴面",
+      "name": "分段式衣柜 200",
+      "price": 239040,
+      "widthCm": 200
+    },
+    {
+      "category": "餐边柜",
+      "depthCm": 40,
+      "features": "电器位＋水吧台面",
+      "heightCm": 85,
+      "id": "sideboard-120",
+      "material": "胡桃木贴面",
+      "name": "餐边柜 120",
+      "price": 50796,
+      "widthCm": 120
     },
     {
       "category": "餐边柜",
@@ -94,6 +127,28 @@
       "widthCm": 180
     },
     {
+      "category": "餐边柜",
+      "depthCm": 40,
+      "features": "电器位＋轨道插座＋水吧台面",
+      "heightCm": 85,
+      "id": "sideboard-200",
+      "material": "胡桃木贴面",
+      "name": "餐边柜 200",
+      "price": 84660,
+      "widthCm": 200
+    },
+    {
+      "category": "玄关柜",
+      "depthCm": 35,
+      "features": "挂衣区＋鞋柜",
+      "heightCm": 200,
+      "id": "entry-80",
+      "material": "胡桃木贴面",
+      "name": "玄关柜 80",
+      "price": 79680,
+      "widthCm": 80
+    },
+    {
       "category": "玄关柜",
       "depthCm": 35,
       "features": "同色成套；挂衣区＋鞋柜",
@@ -103,6 +158,28 @@
       "name": "玄关柜 100",
       "price": 99600,
       "widthCm": 100
+    },
+    {
+      "category": "玄关柜",
+      "depthCm": 35,
+      "features": "挂衣区＋鞋柜＋换鞋凳位",
+      "heightCm": 200,
+      "id": "entry-120",
+      "material": "胡桃木贴面",
+      "name": "玄关柜 120",
+      "price": 119520,
+      "widthCm": 120
+    },
+    {
+      "category": "电视柜",
+      "depthCm": 40,
+      "features": "走线孔＋抽屉",
+      "heightCm": 45,
+      "id": "tv-160",
+      "material": "胡桃木贴面",
+      "name": "电视柜 160",
+      "price": 74880,
+      "widthCm": 160
     },
     {
       "category": "电视柜",
@@ -116,6 +193,28 @@
       "widthCm": 200
     },
     {
+      "category": "电视柜",
+      "depthCm": 40,
+      "features": "走线孔＋抽屉",
+      "heightCm": 45,
+      "id": "tv-240",
+      "material": "胡桃木贴面",
+      "name": "电视柜 240",
+      "price": 112320,
+      "widthCm": 240
+    },
+    {
+      "category": "书柜",
+      "depthCm": 32,
+      "features": "可调层板",
+      "heightCm": 200,
+      "id": "bookcase-80",
+      "material": "胡桃木贴面",
+      "name": "书柜 80",
+      "price": 79680,
+      "widthCm": 80
+    },
+    {
       "category": "书柜",
       "depthCm": 32,
       "features": "同色一体系列；可调层板",
@@ -127,6 +226,17 @@
       "widthCm": 120
     },
     {
+      "category": "书柜",
+      "depthCm": 32,
+      "features": "可调层板＋展示格",
+      "heightCm": 200,
+      "id": "bookcase-160",
+      "material": "胡桃木贴面",
+      "name": "书柜 160",
+      "price": 159360,
+      "widthCm": 160
+    },
+    {
       "category": "茶柜",
       "depthCm": 35,
       "features": "顶格＋暖光灯带；2×2 格；双黑抽屉带",
@@ -136,6 +246,92 @@
       "name": "茶柜 500",
       "price": 29880,
       "widthCm": 50
+    },
+    {
+      "category": "茶柜",
+      "depthCm": 35,
+      "features": "顶格＋暖光灯带；格架＋抽屉",
+      "heightCm": 120,
+      "id": "tea-80",
+      "material": "胡桃木贴面",
+      "name": "茶柜 80",
+      "price": 47808,
+      "widthCm": 80
+    },
+    {
+      "category": "阳台家政柜",
+      "depthCm": 40,
+      "features": "洞洞板＋层板＋工具挂区",
+      "heightCm": 200,
+      "id": "balcony-80",
+      "material": "胡桃木贴面",
+      "name": "阳台家政柜 80",
+      "price": 79680,
+      "widthCm": 80
+    },
+    {
+      "category": "阳台家政柜",
+      "depthCm": 40,
+      "features": "洞洞板＋层板＋扫地机位",
+      "heightCm": 200,
+      "id": "balcony-100",
+      "material": "胡桃木贴面",
+      "name": "阳台家政柜 100",
+      "price": 99600,
+      "widthCm": 100
+    }
+  ],
+  "boards": [
+    {
+      "id": "e0",
+      "name": "E0 多层实木",
+      "ratePerSqmCents": 49800
+    },
+    {
+      "id": "e1",
+      "name": "E1 多层实木",
+      "ratePerSqmCents": 42800
+    },
+    {
+      "id": "particle",
+      "name": "实木颗粒板",
+      "ratePerSqmCents": 35800
+    },
+    {
+      "id": "oak-veneer",
+      "name": "橡木贴面多层",
+      "ratePerSqmCents": 59800
+    },
+    {
+      "id": "pine",
+      "name": "松木实木",
+      "ratePerSqmCents": 68800
+    }
+  ],
+  "structureParts": [
+    {
+      "id": "drawer",
+      "name": "加抽屉",
+      "unit": "个",
+      "priceCents": 18000
+    },
+    {
+      "id": "shelf",
+      "name": "加层板",
+      "unit": "层",
+      "priceCents": 6000
+    },
+    {
+      "id": "rail",
+      "name": "加挂衣杆",
+      "unit": "根",
+      "priceCents": 8000
+    },
+    {
+      "id": "shoeShelf",
+      "name": "加鞋柜层板",
+      "unit": "层",
+      "priceCents": 5000
     }
   ]
 }

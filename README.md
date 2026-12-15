@@ -3,13 +3,23 @@
 A public furniture-configuration website, agentified per MVP Profile 0.3
 (`worldwide_agentic_web_mvp_spec.md` in the spec repo). A visitor chats with
 the Cabinet Studio Assistant: it answers from a real product catalog,
-helps configure a cabinet (finish + extras), adds items to a quote, and
-confirms with the visitor before issuing the quote. The quote lives only in
-page memory; there is no payment and no real order.
+helps configure a cabinet (custom width/height/depth, board grade, finish,
+internal structure, extras — with a live front-view SVG preview and an
+itemised, recomputable price breakdown), adds items to a quote with an
+optional discount, and confirms with the visitor before issuing the quote.
+Issued quotes (customer name/phone/address/note) are stored in the browser's
+localStorage with a history list and a print stylesheet that prints only the
+quote sheet; there is no payment and no real order.
 
-All prices are **demo data** in CNY, in `catalog.json`. The catalog is 8
-items: wardrobes, sideboards, entry cabinet, TV cabinet, bookcase, tea
-cabinet — each with dimensions, material and price.
+All default prices are **demo rates** in CNY, in `catalog.json`, labelled
+演示口径 on the page. Every unit price (board rates per sqm, TV-cabinet rate
+per meter, structure parts, extras) is editable in the on-page price book
+and saved to localStorage. The catalog is 21 items in 7 categories:
+wardrobes, sideboards, entry cabinets, TV cabinets, bookcases, tea
+cabinets, balcony utility cabinets — each with size tiers, and every size
+can be customised. Base price = projected area (width x height) x board
+rate; TV cabinets are priced per linear meter; finishes add ¥0; structure
+parts and extras are itemised per piece, each line showing its formula.
 
 ## Run it
 
@@ -35,7 +45,8 @@ node --test "app/tests/*.test.mjs"
 
 - `index.html`, `styles.css`, `script.js` — the page: catalog, configure
   panel, quote panel, confirmation section, assistant section.
-- `catalog.json` — the demo catalog (8 items, finishes, extras, CNY).
+- `catalog.json` — the demo catalog (21 items, boards, structure parts,
+  finishes, extras, CNY).
 - `cabinet-actions.js` — the 4 site actions: `query_catalog` (read),
   `configure_cabinet` (write), `add_to_quote` (write), `issue_quote`
   (irreversible — waits for the visitor's confirmation in the page's own
